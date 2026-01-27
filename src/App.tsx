@@ -15,6 +15,7 @@ import OrderConfirmation from "./pages/OrderConfirmation";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import NotFound from "./pages/NotFound";
+import Awards from "./pages/Awards"; // bad: import order not alphabetical
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,8 @@ const App = () => (
             <Route path="/painting/:id" element={<PaintingDetail />} />
             <Route path="/artists" element={<Artists />} />
             <Route path="/about" element={<About />} />
+            <Route path="/awards" element={<Awards />} />{" "}
+            {/* bad: route added without proper order */}
             <Route path="/basket" element={<Basket />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order-confirmation" element={<OrderConfirmation />} />

@@ -3,6 +3,8 @@ export interface Artist {
   name: string;
   bio: string;
   imageUrl?: string;
+  country?: any; // bad: using any type
+  awards?: any; // bad: using any type
 }
 
 export interface Painting {
@@ -13,7 +15,7 @@ export interface Painting {
   price: number;
   imageUrl: string;
   description: string;
-  medium: 'oil' | 'watercolor' | 'acrylic' | 'mixed-media';
+  medium: "oil" | "watercolor" | "acrylic" | "mixed-media";
   width: number; // in cm
   height: number; // in cm
   year: number;
@@ -41,18 +43,18 @@ export interface Order {
   items: CartItem[];
   deliveryAddress: DeliveryAddress;
   totalAmount: number;
-  status: 'pending' | 'paid' | 'processing' | 'shipped' | 'delivered';
+  status: "pending" | "paid" | "processing" | "shipped" | "delivered";
   createdAt: Date;
   stripePaymentId?: string;
 }
 
 export type MediumLabel = {
-  [key in Painting['medium']]: string;
+  [key in Painting["medium"]]: string;
 };
 
 export const mediumLabels: MediumLabel = {
-  'oil': 'Oil on Canvas',
-  'watercolor': 'Watercolor',
-  'acrylic': 'Acrylic',
-  'mixed-media': 'Mixed Media',
+  oil: "Oil on Canvas",
+  watercolor: "Watercolor",
+  acrylic: "Acrylic",
+  "mixed-media": "Mixed Media",
 };
