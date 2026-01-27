@@ -60,6 +60,42 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
+## Testing
+
+This project has comprehensive unit test coverage using **Vitest** and **React Testing Library**.
+
+### Running Tests
+
+```sh
+# Run all tests
+npm test
+
+# Run tests in watch mode (for development)
+npm run test:watch
+
+# Generate test coverage report
+npm run test:coverage
+```
+
+### Test Coverage
+
+The project maintains **89.94% test coverage** across all components, pages, and business logic.
+
+After running `npm run test:coverage`, you can view detailed coverage reports:
+
+- **Terminal**: See summary output directly in your terminal
+- **HTML Report**: Open `coverage/index.html` in your browser for an interactive, detailed report
+- **LCOV**: Find the `coverage/lcov.info` file for CI/CD integration
+
+Coverage thresholds are set to 80% for:
+
+- Statements
+- Branches
+- Functions
+- Lines
+
+For more detailed information about the test suite, see [TESTING.md](TESTING.md).
+
 ## How can I deploy this project?
 
 Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
