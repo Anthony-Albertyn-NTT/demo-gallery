@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Gallery aesthetic - warm, elegant, minimal */
+    --background: 40 20% 98%;
+    --foreground: 30 10% 12%;
+
+    --card: 40 20% 99%;
+    --card-foreground: 30 10% 12%;
+
+    --popover: 40 20% 99%;
+    --popover-foreground: 30 10% 12%;
+
+    --primary: 30 10% 12%;
+    --primary-foreground: 40 20% 98%;
+
+    --secondary: 35 15% 94%;
+    --secondary-foreground: 30 10% 20%;
+
+    --muted: 35 10% 92%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 35 20% 90%;
+    --accent-foreground: 30 10% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 15% 88%;
+    --input: 35 15% 88%;
+    --ring: 30 10% 25%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --gallery-cream: 40 30% 96%;
+    --gallery-charcoal: 30 10% 15%;
+    --gallery-gold: 42 65% 55%;
+    --gallery-gold-muted: 42 40% 75%;
+
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+
+    --sidebar-background: 40 20% 97%;
+    --sidebar-foreground: 30 10% 20%;
+    --sidebar-primary: 30 10% 12%;
+    --sidebar-primary-foreground: 40 20% 98%;
+    --sidebar-accent: 35 15% 92%;
+    --sidebar-accent-foreground: 30 10% 15%;
+    --sidebar-border: 35 15% 88%;
+    --sidebar-ring: 30 10% 25%;
+  }
+
+  .dark {
+    --background: 30 10% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 10% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 10% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 40 20% 95%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 30 10% 15%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 30 10% 18%;
+    --muted-foreground: 35 10% 60%;
+
+    --accent: 30 12% 20%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 40 20% 80%;
+
+    --sidebar-background: 30 10% 6%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 40 20% 95%;
+    --sidebar-primary-foreground: 30 10% 8%;
+    --sidebar-accent: 30 10% 15%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 30 10% 18%;
+    --sidebar-ring: 40 20% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .gallery-heading {
+    font-family: var(--font-serif);
+    @apply font-light tracking-wide;
+  }
+
+  .gallery-subheading {
+    font-family: var(--font-serif);
+    @apply font-normal italic text-muted-foreground;
+  }
+
+  .gallery-link {
+    @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .gallery-card {
+    @apply bg-card transition-all duration-500 hover:shadow-lg;
+  }
+
+  .gallery-divider {
+    @apply h-px bg-border;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
