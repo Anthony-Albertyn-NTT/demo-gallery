@@ -19,4 +19,4 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            -Dsonar.qualitygate.wait=${{ github.event.pull_request.number != 1 }} # Don't block PR #1 (first PR) on quality gate
+            -Dsonar.qualitygate.wait=${{ github.event.pull_request.number != 1 }}
