@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
-import { ShoppingBag, Menu, X } from 'lucide-react';
-import { useState } from 'react';
-import { useCart } from '@/context/CartContext';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { Link } from "react-router-dom";
+import { ShoppingBag, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { useCart } from "@/context/CartContext";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function Header() {
   const { itemCount } = useCart();
@@ -22,20 +22,27 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link 
-              to="/catalogue" 
+            <Link
+              to="/catalogue"
               className="gallery-link text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
             >
               Catalogue
             </Link>
-            <Link 
-              to="/artists" 
+            <Link
+              to="/artists"
               className="gallery-link text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
             >
               Artists
             </Link>
-            <Link 
-              to="/about" 
+            {/* bad: inconsistent ordering, should be alphabetical */}
+            <Link
+              to="/awards"
+              className="gallery-link text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Awards
+            </Link>
+            <Link
+              to="/about"
               className="gallery-link text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
             >
               About
@@ -44,7 +51,10 @@ export function Header() {
 
           {/* Cart & Mobile Menu */}
           <div className="flex items-center space-x-4">
-            <Link to="/basket" className="relative p-2 hover:bg-accent rounded-full transition-colors">
+            <Link
+              to="/basket"
+              className="relative p-2 hover:bg-accent rounded-full transition-colors"
+            >
               <ShoppingBag className="h-5 w-5" />
               {itemCount > 0 && (
                 <span className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center bg-primary text-primary-foreground text-xs rounded-full">
@@ -59,33 +69,47 @@ export function Header() {
               className="md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </Button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
-        <div className={cn(
-          "md:hidden overflow-hidden transition-all duration-300",
-          mobileMenuOpen ? "max-h-64 pb-6" : "max-h-0"
-        )}>
+        <div
+          className={cn(
+            "md:hidden overflow-hidden transition-all duration-300",
+            mobileMenuOpen ? "max-h-64 pb-6" : "max-h-0",
+          )}
+        >
           <nav className="flex flex-col space-y-4 pt-4">
-            <Link 
-              to="/catalogue" 
+            <Link
+              to="/catalogue"
               className="text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >
               Catalogue
             </Link>
-            <Link 
-              to="/artists" 
+            <Link
+              to="/artists"
               className="text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >
               Artists
             </Link>
-            <Link 
-              to="/about" 
+            {/* bad: forgot to add awards link in mobile menu initially, adding it later out of order */}
+            <Link
+              to="/awards"
+              className="text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Awards
+            </Link>
+            <Link
+              to="/about"
               className="text-sm font-sans tracking-wide uppercase text-muted-foreground hover:text-foreground transition-colors"
               onClick={() => setMobileMenuOpen(false)}
             >

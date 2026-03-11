@@ -1,12 +1,12 @@
-import { Link } from 'react-router-dom';
-import { Layout } from '@/components/layout/Layout';
-import { Button } from '@/components/ui/button';
-import { artists, paintings } from '@/data/mockData';
-import { ArrowRight } from 'lucide-react';
+import { Link } from "react-router-dom";
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { artists, paintings } from "@/data/mockData";
+import { ArrowRight } from "lucide-react";
 
 const Artists = () => {
   const getArtistPaintings = (artistId: string) => {
-    return paintings.filter(p => p.artistId === artistId);
+    return paintings.filter((p) => p.artistId === artistId);
   };
 
   return (
@@ -29,13 +29,16 @@ const Artists = () => {
             const featuredPainting = artistPaintings[0];
 
             return (
-              <div 
+              <div
                 key={artist.id}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-center opacity-0 animate-fade-in"
-                style={{ animationDelay: `${index * 200}ms`, animationFillMode: 'forwards' }}
+                style={{
+                  animationDelay: `${index * 200}ms`,
+                  animationFillMode: "forwards",
+                }}
               >
                 {/* Image - Alternate sides */}
-                <div className={index % 2 === 1 ? 'lg:order-2' : ''}>
+                <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                   {featuredPainting && (
                     <Link to={`/painting/${featuredPainting.id}`}>
                       <div className="aspect-[4/5] overflow-hidden bg-muted gallery-card">
@@ -50,15 +53,29 @@ const Artists = () => {
                 </div>
 
                 {/* Info */}
-                <div className={index % 2 === 1 ? 'lg:order-1' : ''}>
+                <div className={index % 2 === 1 ? "lg:order-1" : ""}>
                   <p className="font-sans text-xs tracking-[0.3em] uppercase text-muted-foreground mb-4">
-                    {artistPaintings.length} {artistPaintings.length === 1 ? 'Work' : 'Works'} Available
+                    {artistPaintings.length}{" "}
+                    {artistPaintings.length === 1 ? "Work" : "Works"} Available
                   </p>
                   <h2 className="font-serif text-3xl md:text-4xl font-light mb-6">
                     {artist.name}
                   </h2>
                   <p className="text-muted-foreground leading-relaxed mb-8">
                     {artist.bio}
+                  </p>
+                  {/* bad: inconsistent rendering, no null checks, messy logic */}
+                  <p className="text-sm text-muted-foreground mb-2">
+                    Country: {artist.country ? artist.country : "Unknown"}
+                  </p>
+                  {/* bad: nested ternary, hard to read */}
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Awards:{" "}
+                    {artist.awards
+                      ? artist.awards.length > 0
+                        ? artist.awards.join(", ")
+                        : "No awards"
+                      : "No awards"}
                   </p>
                   <Button variant="gallery-outline" asChild>
                     <Link to={`/catalogue?artist=${artist.id}`}>
